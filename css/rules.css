@@ -159,3 +159,29 @@
     .toc-inner li a { font-size:13px; }
   }
 }
+/* Second-session rules use the same layout as the first-session archive. */
+.fun-rules .rule-hero h1 span { display:inline-block; margin-left:0; color:inherit; }
+.rule-schedule span::before { content:" · "; }
+.fun-rules .rule-toolbar { justify-content:flex-end; padding-block:14px; }
+.fun-rules .rule-section { scroll-margin-top:12px; }
+.fun-rules .rule-section p, .fun-rules .rule-sublist li { text-align:left; }
+.fun-rules .rule-toc { max-height:calc(100vh - 122px); overflow-y:auto; }
+.fun-rules .toc-inner a:focus-visible { outline-offset:-3px; }
+.rule-update a { text-decoration:underline; text-underline-offset:.18em; }
+.rule-table { width:100%; margin:0 0 18px; border-collapse:collapse; font-size:.9em; line-height:1.6; }
+.rule-table:last-child { margin-bottom:0; }
+.rule-table caption { text-align:left; font-weight:700; padding:0 0 8px; color:var(--navy); }
+.rule-table th, .rule-table td { padding:8px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+.rule-table thead { background:#edf7ff; color:#164f85; }
+.rule-table tbody th { font-weight:650; }
+.points-table th:not(:first-child), .points-table td { text-align:center; white-space:nowrap; }
+@media (max-width:760px) {
+  .fun-rules .rule-toc { max-height:none; overflow:visible; }
+  .rule-schedule span { display:block; }
+  .rule-schedule span::before { content:none; }
+  .rule-table th, .rule-table td { padding:6px; }
+}
+@media print {
+  .rule-table { font-size:10pt; }
+  .rule-table tr { break-inside:avoid; }
+}

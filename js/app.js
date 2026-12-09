@@ -68,8 +68,7 @@
   const source = sourceMissing ? {} : raw;
   const types = {
     matches: { title: '对阵待公布', description: '正式对阵表由竞赛组提供，确认后将在这里公示。', caption: '正式对阵公示', headers: ['竞赛项目', '轮次', '对阵双方', '时间与场地', '状态 / 比分'] },
-    results: { title: '比赛结果待公布', description: '比赛结果经裁判签认与竞赛组复核后，将在这里统一发布。', caption: '正式比赛结果', headers: ['竞赛项目', '名次', '姓名 / 队伍', '比赛成绩', '积分 / 备注'] },
-    winners: { title: '中奖名单待公布', description: '如有经组委会确认的中奖名单，将在这里公布，请留意后续通知。', caption: '正式中奖名单', headers: ['姓名', '所属队伍', '奖品', '公布日期', '备注'] }
+    results: { title: '比赛结果待公布', description: '比赛结果经裁判签认与竞赛组复核后，将在这里统一发布。', caption: '正式比赛结果', headers: ['竞赛项目', '名次', '姓名 / 队伍', '比赛成绩', '积分 / 备注'] }
   };
   let active = 'matches';
   const filter = $('#projectFilter');
@@ -117,18 +116,12 @@
       const cell = addCell(row, score, 'cell-primary', data.winner ? '胜者：' + String(data.winner) : '');
       cell.prepend(element('span', safeText(data.status || (score ? '已结束' : '待比赛')), 'cell-badge'));
       if (score) cell.querySelector('.cell-badge').after(document.createTextNode(' '));
-    } else if (active === 'results') {
+    } else {
       addCell(row, safeText(data.project), 'cell-primary');
       addCell(row, hasValue(data.rank) ? '第' + String(data.rank) + '名' : '—', 'cell-primary');
       addCell(row, safeText(data.name), 'cell-primary', data.team);
       addCell(row, safeText(data.score));
       addCell(row, hasValue(data.points) ? String(data.points) + ' 分' : '—', '', data.note);
-    } else {
-      addCell(row, safeText(data.name), 'cell-primary');
-      addCell(row, safeText(data.team));
-      addCell(row, safeText(data.prize), 'cell-primary');
-      addCell(row, safeText(data.publishedAt));
-      addCell(row, safeText(data.note));
     }
     return row;
   }
@@ -137,11 +130,7 @@
     const invalid = sourceMissing || !Array.isArray(source[active]) || source[active].some((row) => !row || typeof row !== 'object' || Array.isArray(row));
     const all = invalid ? [] : source[active];
     const keyword = search.value.trim().toLocaleLowerCase();
-    const rows = all.filter((row) => (active === 'winners' || filter.value === 'all' || row.project === filter.value) && (!keyword || values(row).includes(keyword)));
-    $('#projectFilterField').hidden = active === 'winners';
-    filter.disabled = active === 'winners';
-    search.placeholder = active === 'winners' ? '搜索姓名、队伍或奖品' : '搜索姓名、队伍或项目';
-    search.setAttribute('aria-label', active === 'winners' ? '搜索姓名、队伍或奖品' : '搜索姓名、队伍或项目');
+    const rows = all.filter((row) => (filter.value === 'all' || row.project === filter.value) && (!keyword || values(row).includes(keyword)));
     $('#publicationCaption').textContent = current.caption;
     panel.setAttribute('aria-labelledby', 'tab-' + active);
     tableRows.replaceChildren();
@@ -163,7 +152,7 @@
     } else if (!all.length) {
       empty.querySelector('h3').textContent = current.title;
       empty.querySelector('p').textContent = current.description;
-      status.textContent = active === 'winners' ? '组委会确认后统一公示' : '竞赛组核对后统一发布';
+      status.textContent = '竞赛组核对后统一发布';
     } else {
       empty.querySelector('h3').textContent = '没有找到匹配的信息';
       empty.querySelector('p').textContent = '请尝试其他项目、姓名或队伍关键词。';
@@ -171,7 +160,7 @@
     }
     const updated = $('#publicationUpdated');
     updated.textContent = invalid ? '请稍后重试' : all.length ? source.updatedAt ? '更新：' + String(source.updatedAt) : '已发布正式数据' : '尚未发布正式数据';
-    const anyPublished = ['matches', 'results', 'winners'].some((kind) => Array.isArray(source[kind]) && source[kind].length);
+    const anyPublished = Object.keys(types).some((kind) => Array.isArray(source[kind]) && source[kind].length);
     const badge = $('.status-badge');
     badge.replaceChildren(element('i', ''), document.createTextNode(invalid ? '公示数据异常' : anyPublished ? '正式公示' : '等待正式数据'));
   }

@@ -4,6 +4,5 @@
 window.KT_PUBLICATIONS = {
   updatedAt: '',
   matches: [],
-  results: [],
-  winners: []
+  results: []
 };

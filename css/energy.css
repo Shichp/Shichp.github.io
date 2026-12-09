@@ -239,7 +239,7 @@
 }
 .featured-rule h3 { margin-top:0; }
 .featured-rule p { margin-bottom:0; max-width:58ch; }
-.featured-rule .button { flex-shrink:0; }
+.featured-rule .button { flex-shrink:0; width:auto; max-width:100%; }
 .archive-rules-title { margin:26px 0 14px; font-size:18px; color:#284f77; }
 @media (max-width:900px) {
   .rule-card.featured-rule { flex-direction:column; align-items:flex-start; gap:16px; }
